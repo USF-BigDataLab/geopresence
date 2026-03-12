@@ -1,7 +1,7 @@
 PROGS = bench_ins bench_rand_ins bench_query bench_rtree empirical_density
 
 OBJDIR = obj
-# We now pull rtree and roaring from deps, but keep your modified bitmap_graphics in src
+# pull rtree and roaring from deps, keep modified bitmap_graphics in src
 OBJS = $(addprefix $(OBJDIR)/, geode.o geohash.o timer.o bitmap_graphics.o rtree.o roaring.o)
 
 # Include paths for the submodules
@@ -24,12 +24,12 @@ LIBCOUNT_A = ./deps/libcount/libcount.a
 
 all : $(LIBCOUNT_A) ${PROGS}
 
-# Rule for your project source files
+# Rule for project source files
 $(OBJDIR)/%.o : src/%.c .submodules
 	@mkdir -p $(@D)
 	gcc -c ${CFLAGS} -o $@ $<
 
-# Specific rules for dependencies now located in deps/
+# Specific rules for dependencies located in deps/
 $(OBJDIR)/rtree.o : deps/rtree/rtree.c .submodules
 	@mkdir -p $(@D)
 	gcc -c ${CFLAGS} -o $@ $<
