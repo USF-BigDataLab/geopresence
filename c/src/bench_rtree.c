@@ -42,6 +42,7 @@ int main(int argc, char **argv) {
     struct spatial_range sr;
     geohash_decodeN(&sr, "9x");
     // create a new rtree where each item is a `struct city`.
+
     struct rtree *tr = rtree_new();
 
     for (int i = 0; i < insertions; ++i) {
