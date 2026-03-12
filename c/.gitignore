@@ -11,6 +11,10 @@ obj/
 *.a
 *.so
 
+# Sentinel files
+.roaring
+.submodules
+
 # --- Submodule Build Artifacts ---
 # Don't track the amalgamated files generated in deps/roaring/ users should generate it themselves 
 deps/roaring/roaring.c
@@ -33,6 +37,9 @@ deps/libcount/count/*.o
 .clangd/
 compile_commands.json
 .cache/
+
+# Debug bundles
+*.dSYM
 
 # macOS junk 
 .DS_Store
