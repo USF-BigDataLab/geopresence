@@ -58,9 +58,9 @@ int main(int argc, char **argv) {
     }
 
     match_count = 0;
-    double start = timer_now();
     double q_min[] = {sr.west, sr.south};
     double q_max[] = {sr.east, sr.north};
+    double start = timer_now();
     rtree_search(tr, q_min, q_max, city_iter, NULL);
     printf("%f\n", timer_now() - start);
     printf("Found: %d matches during rtree search\n", match_count);
